@@ -1,0 +1,45 @@
+[project]
+name = "fetools"
+version = "0.1.0"
+description = "d1g1t Financial Engineering tools: data download and handling"
+readme = "README.md"
+authors = [
+    { name = "AlanFontoura", email = "alan.fontoura@d1g1t.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "django-rest-framework-client>=0.13.0",
+    "pandas>=3.1.2",
+    "s3fs>=2026.9.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.17,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "PD",  # pandas-vet
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
