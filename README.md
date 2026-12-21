@@ -11,8 +11,12 @@ Requires [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync                 # create .venv and install everything (incl. dev tools)
-cp .env.example .env    # then fill in credentials
+cp .env.example .env    # then fill in AWS settings
+uv run python -m fetools.set_profile   # add a d1g1t API profile
 ```
+
+Profiles are saved to `~/.fetools/profiles.json`. Passwords are never stored:
+they are asked for only when an API call is made.
 
 ## Common commands
 
